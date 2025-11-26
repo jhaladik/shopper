@@ -2,7 +2,7 @@ import pygame
 import random
 from src.settings import (
     SCREEN_WIDTH, SCREEN_HEIGHT, FPS, TITLE, TILE_SIZE,
-    COLOR_BACKGROUND, DEFAULT_CART_CAPACITY
+    COLOR_BACKGROUND, DEFAULT_CART_CAPACITY, PLAYER_SIZE
 )
 from src.store.grid import StoreGrid
 from src.entities.player import Player
@@ -118,6 +118,10 @@ class Game:
                 x = random.randint(3, self.store.width_tiles - 3)
                 y = random.randint(3, self.store.height_tiles - 8)  # Keep NPCs away from bottom
 
+                # Convert to pixel position (center of tile)
+                px = x * TILE_SIZE + TILE_SIZE // 2
+                py = y * TILE_SIZE + TILE_SIZE // 2
+
                 # Check distance from player and AI spawn
                 dist_to_player = ((x - player_start[0])**2 + (y - player_start[1])**2) ** 0.5
                 dist_to_ai = ((x - ai_start_cfg[0])**2 + (y - ai_start_cfg[1])**2) ** 0.5
@@ -131,12 +135,22 @@ class Game:
                         too_close_to_npc = True
                         break
 
-                if (self.store.is_walkable(x, y) and
+                # Use is_position_walkable to check if NPC body has clearance
+                # Check with slightly larger radius to ensure NPC doesn't spawn too close to walls
+                npc_radius = PLAYER_SIZE + 4  # Extra buffer
+                has_clearance = self.store.is_position_walkable(px, py, npc_radius)
+
+                # Also check neighboring tiles are walkable (extra safety)
+                neighbors_walkable = (
+                    self.store.is_walkable(x - 1, y) and
+                    self.store.is_walkable(x + 1, y) and
+                    self.store.is_walkable(x, y - 1) and
+                    self.store.is_walkable(x, y + 1)
+                )
+
+                if (has_clearance and neighbors_walkable and
                     dist_to_player > 5 and dist_to_ai > 5 and not too_close_to_npc):
-                    npc = NPCShopper(
-                        x * TILE_SIZE + TILE_SIZE // 2,
-                        y * TILE_SIZE + TILE_SIZE // 2
-                    )
+                    npc = NPCShopper(px, py)
                     self.npcs.append(npc)
                     self.collision_system.register_entity(npc)
                     break
