@@ -1,0 +1,44 @@
+{
+    "name": "Level 1 - Quick Start",
+    "store": {
+        "width": 30,
+        "height": 22
+    },
+    "shelves": [
+        {"x": 3, "y": 2, "width": 1, "height": 6, "accessible_from": "right", "items": ["Milk", "Cheese", "Yogurt"]},
+        {"x": 8, "y": 2, "width": 1, "height": 6, "accessible_from": "left", "items": ["Bread", "Rolls", "Bagels"]},
+        {"x": 12, "y": 2, "width": 1, "height": 6, "accessible_from": "right", "items": ["Apples", "Bananas", "Oranges"]},
+        {"x": 17, "y": 2, "width": 1, "height": 6, "accessible_from": "left", "items": ["Chicken", "Beef", "Fish"]},
+        {"x": 21, "y": 2, "width": 1, "height": 6, "accessible_from": "right", "items": ["Rice", "Pasta", "Cereal"]},
+        {"x": 26, "y": 2, "width": 1, "height": 6, "accessible_from": "left", "items": ["Water", "Juice", "Soda"]},
+        {"x": 3, "y": 11, "width": 1, "height": 5, "accessible_from": "right", "items": ["Chips", "Cookies", "Candy"]},
+        {"x": 8, "y": 11, "width": 1, "height": 5, "accessible_from": "left", "items": ["Eggs", "Butter", "Cream"]},
+        {"x": 12, "y": 11, "width": 1, "height": 5, "accessible_from": "right", "items": ["Tomatoes", "Lettuce", "Carrots"]}
+    ],
+    "displays": [
+        {"x": 18, "y": 12, "width": 2, "height": 2}
+    ],
+    "checkouts": [
+        {"x": 10, "y": 19},
+        {"x": 18, "y": 19}
+    ],
+    "items": {
+        "count": 5,
+        "categories": null
+    },
+    "npcs": 2,
+    "cart_capacity": 10,
+    "dynamic_items": {
+        "enabled": false,
+        "interval": 30,
+        "max_items": 0
+    },
+    "scoring": {
+        "time_weight": 1.0,
+        "distance_weight": 0.1,
+        "items_weight": 100.0,
+        "bonus_first": 500.0
+    },
+    "player_start": [5, 19],
+    "ai_start": [7, 19]
+}

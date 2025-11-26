@@ -1,0 +1,52 @@
+{
+    "name": "Level 2 - Busy Store",
+    "store": {
+        "width": 35,
+        "height": 26
+    },
+    "shelves": [
+        {"x": 3, "y": 2, "width": 1, "height": 7, "accessible_from": "right", "items": ["Milk", "Cheese", "Yogurt", "Butter"]},
+        {"x": 8, "y": 2, "width": 1, "height": 7, "accessible_from": "left", "items": ["Bread", "Rolls", "Bagels", "Muffins"]},
+        {"x": 12, "y": 2, "width": 1, "height": 7, "accessible_from": "right", "items": ["Apples", "Bananas", "Oranges", "Grapes"]},
+        {"x": 17, "y": 2, "width": 1, "height": 7, "accessible_from": "left", "items": ["Chicken", "Beef", "Fish", "Pork"]},
+        {"x": 21, "y": 2, "width": 1, "height": 7, "accessible_from": "right", "items": ["Rice", "Pasta", "Cereal", "Oats"]},
+        {"x": 26, "y": 2, "width": 1, "height": 7, "accessible_from": "left", "items": ["Water", "Juice", "Soda", "Tea"]},
+        {"x": 31, "y": 2, "width": 1, "height": 7, "accessible_from": "left", "items": ["Coffee", "Sugar", "Honey", "Syrup"]},
+
+        {"x": 3, "y": 12, "width": 1, "height": 6, "accessible_from": "right", "items": ["Chips", "Cookies", "Candy"]},
+        {"x": 8, "y": 12, "width": 1, "height": 6, "accessible_from": "left", "items": ["Eggs", "Cream", "Sour Cream"]},
+        {"x": 12, "y": 12, "width": 1, "height": 6, "accessible_from": "right", "items": ["Tomatoes", "Lettuce", "Carrots"]},
+        {"x": 17, "y": 12, "width": 1, "height": 6, "accessible_from": "left", "items": ["Onions", "Potatoes", "Garlic"]},
+        {"x": 21, "y": 12, "width": 1, "height": 6, "accessible_from": "right", "items": ["Soap", "Shampoo", "Toothpaste"]},
+        {"x": 26, "y": 12, "width": 1, "height": 6, "accessible_from": "left", "items": ["Paper Towels", "Tissues", "Napkins"]}
+    ],
+    "displays": [
+        {"x": 14, "y": 10, "width": 2, "height": 2},
+        {"x": 23, "y": 10, "width": 2, "height": 2},
+        {"x": 18, "y": 19, "width": 3, "height": 2}
+    ],
+    "checkouts": [
+        {"x": 8, "y": 23},
+        {"x": 16, "y": 23},
+        {"x": 24, "y": 23}
+    ],
+    "items": {
+        "count": 7,
+        "categories": null
+    },
+    "npcs": 4,
+    "cart_capacity": 6,
+    "dynamic_items": {
+        "enabled": true,
+        "interval": 25,
+        "max_items": 2
+    },
+    "scoring": {
+        "time_weight": 1.2,
+        "distance_weight": 0.1,
+        "items_weight": 100.0,
+        "bonus_first": 600.0
+    },
+    "player_start": [5, 23],
+    "ai_start": [12, 23]
+}
