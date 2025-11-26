@@ -1,6 +1,6 @@
 import pygame
 import random
-from src.settings import NPC_SPEED, NPC_CHANGE_DIR_TIME, COLOR_NPC, PLAYER_SIZE
+from src.settings import NPC_SPEED, NPC_CHANGE_DIR_TIME, COLOR_NPC, NPC_SIZE
 
 
 class NPCShopper:
@@ -9,7 +9,7 @@ class NPCShopper:
     def __init__(self, x: float, y: float):
         self.x = x
         self.y = y
-        self.radius = PLAYER_SIZE
+        self.radius = NPC_SIZE
         self.speed = NPC_SPEED
         self.color = COLOR_NPC
 

@@ -24,7 +24,8 @@ COLOR_UI_TEXT = (255, 255, 255)      # UI text
 
 # Player settings
 PLAYER_SPEED = 150  # pixels per second
-PLAYER_SIZE = 24    # player circle radius
+PLAYER_SIZE = 14    # player circle radius (14px radius = 28px diameter ≈ 0.875 tiles)
+                    # This allows 2 entities to pass in a 3-tile (96px) aisle with ~40px clearance
 
 # Cart settings
 DEFAULT_CART_CAPACITY = 10
@@ -34,10 +35,11 @@ AI_SPEED = 140  # slightly slower than player by default
 
 # NPC settings
 NPC_SPEED = 60   # slow moving shoppers
+NPC_SIZE = 14    # NPC circle radius (same as player for consistency)
 NPC_CHANGE_DIR_TIME = 2.0  # seconds before NPC might change direction
 
 # Item pickup
-PICKUP_RADIUS = 50  # auto-collect radius in pixels (needs to reach across aisle to shelf)
+PICKUP_RADIUS = 50  # auto-collect radius in pixels (needs to reach shelf from center of 3-tile aisle)
 
 # Checkout
 CHECKOUT_TIME = 1.5  # seconds to process checkout

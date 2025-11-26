@@ -94,7 +94,7 @@ class AIOpponent:
         width = len(collision_map[0]) if height > 0 else 0
 
         # How many tiles to inflate (based on radius vs tile size)
-        # AI radius is ~24px, tile is 32px, so we need ~1 tile clearance
+        # AI radius is 14px, tile is 32px - inflate by 1 for safe clearance
         inflate_amount = 1
 
         # Create new map
